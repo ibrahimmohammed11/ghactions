@@ -5,7 +5,7 @@ echo "Running tests..."
 # Test the function output
 result=$(node -e "const greet = require('./src/app.js'); console.log(greet('world'));")
 
-expected="Hello, worldd!"
+expected="Hello, world!"
 
 if [ "$result" = "$expected" ]; then
     echo "✅ PASS"
