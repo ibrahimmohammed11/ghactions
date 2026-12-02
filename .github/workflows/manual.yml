@@ -17,5 +17,5 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy to production
-        run: echo "Deploying to production... ${{ inputs.environment }}"
+      - name: Deploy application
+        run: echo "Deploying to ... ${{ inputs.environment }}"
