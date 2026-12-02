@@ -1,4 +1,4 @@
-name: webhook trigger
+name: trigger
 on:
   push:
     branches:
