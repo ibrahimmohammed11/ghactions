@@ -1,0 +1,12 @@
+name: schedule
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+    - cron: "5 2 * * 4"
+jobs:
+  daily-task:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print message
+        run: echo "running the schedule task"
