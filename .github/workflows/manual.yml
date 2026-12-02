@@ -2,6 +2,16 @@ name: manual
 
 on:
   workflow_dispatch:
+    inputs:
+      environment:
+        description: "Select the environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - production
+          - staging
+          - development
 
 jobs:
   deploy:
