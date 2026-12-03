@@ -1,0 +1,11 @@
+name: repository_dispatch
+on:
+  repository_dispatch:
+    types: [incident_report]
+
+jobs:
+  handle_incident:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print incident details
+        run: echo "incident details"
