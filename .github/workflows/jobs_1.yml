@@ -1,0 +1,22 @@
+name: jobs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  job_1:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install dependencies and build
+        run: |
+          npm install
+          npm run build
+        working-directory: ./temp
+        shell: bash
+        # bash, pwsh, powershell, cmd or python only the exist in the runner image any thing else
+        # we will need like the bottom example
+
+      - name: Print environment variables
+        run: print "$_=$ENV{$_}\n" for sort keys %ENV;
+        shell: perl {0}

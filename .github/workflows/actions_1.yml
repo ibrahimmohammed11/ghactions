@@ -1,0 +1,27 @@
+name: actions_2
+on:
+  workflow_dispatch:
+
+jobs:
+  job_1:
+    strategy:
+      fail-fast: false # if the job fails, continue working on the other jobs in the matrix
+      max-parallel: 3
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest] # runners names
+        node_version: [16.14.0, 18.12.0, 20.0.0] # node versions
+    runs-on: ${{ matrix.os }} # the runner will be selected based on the matrix.os value
+    # it will run on ubuntu-latest, windows-latest, macos-latest runners based on the matrix.os value
+
+    steps:
+      - uses: actions/setup-node@v3.6.0
+        # this action sets up a Node.js environment to use it in our workflow
+        with: # we must add this becuase we want to use the node version from the matrix
+          node-version: ${{ matrix.node_version }}
+        # so we will start with ubuntu-latest runner and node version 16.14.0,
+        # then ubuntu-latest runner and node version 18.12.0, then ubuntu-latest runner and
+        # node version 20.0.0 then windows-latest runner and node version 16.14.0,
+        # then windows-latest runner and node version 18.12.0, then windows-latest runner
+        # and node version 20.0.0, then macos-latest runner and node version 16.14.0,
+        # then macos-latest runner and node version 18.12.0, then macos-latest runner
+        # and node version 20.0.0

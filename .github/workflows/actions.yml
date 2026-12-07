@@ -1,0 +1,60 @@
+name: actions_1
+on:
+  workflow_dispatch:
+jobs:
+  actions_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4.4.0
+      - name: greeting
+        uses: .github/actions/say-hello@v1
+        with:
+          name: GitHub Actions # passed variable to the action
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # VIP VIP VIP VIP VIP VIP
+          # secrets.GITHUB_TOKEN is automatically created by GitHub for each workflow run and can be used to authenticate with the GitHub API. It is recommended to use this token instead of creating a personal access token for your workflows.
+          # secrets is created in settings of the repository and can be used to store sensitive information such as API keys,
+          # access tokens, or passwords. It is recommended to use secrets instead of hardcoding sensitive information in your workflow
+          # files.
+
+  hybrid_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run a command in Ubuntu VM
+        run: echo "This runs on an Ubuntu virtual machine"
+      - name: Run inside alpine container # alpine container is a lightweight Linux distribution that is often used for running applications in containers. It is known for its small size and simplicity.
+        uses: docker://alpine:3.18.2 # image we used here must be public image
+        with:
+          entrypoint: /bin/sh
+          args: -c "echo 'This runs inside an Alpine container'"
+      - name: Run another command in Ubuntu VM
+        run: echo "back to Ubuntu virtual machine again"
+
+  # here we need to use a private image you couldn't use it as step under a job, but make a separate job for it,
+  # and use container: <image> to specify the image to use for the job, it will run under this container
+  docker_job:
+    runs-on: ubuntu-latest
+    container: node:20
+    steps:
+      - name: node version
+        run: node -v
+      - name: echo message
+        run: echo "This runs inside a Node.js container not VM"
+
+  # here we need to use a private image you couldn't use it as step under a job, but make a separate job for it,
+  # and use container: <image> to specify the image to use for the job, it will run under this container
+  private_job:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/my-org/my-private-image:latest
+      credentials:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+
+    steps:
+      - name: node version
+        run: node -v
+      - name: echo message
+        run: echo "This runs inside a Node.js container not VM"
