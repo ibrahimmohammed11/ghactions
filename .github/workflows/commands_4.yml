@@ -1,8 +1,8 @@
-name: commands_3
+name: commands_4
 on:
   workflow_dispatch:
 jobs:
-  commands_3:
+  commands_4:
     runs-on: ubuntu-latest
     steps:
       - name: set API KEY

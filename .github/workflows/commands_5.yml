@@ -1,9 +1,9 @@
-name: secrets
+name: commands_5
 on:
   workflow_dispatch:
 
 jobs:
-  build:
+  commands_5:
     runs-on: ubuntu-latest
 
     steps:
