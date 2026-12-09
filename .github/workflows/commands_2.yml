@@ -5,8 +5,8 @@ jobs:
   commands_2:
     runs-on: ubuntu-latest
     steps:
-      - name: step API KEY
-        run: echo "API_KEY=12345" >> $GITHUB_ENV
+      - name: set API KEY
+        run: echo "API_KEY=12345"
         # $GITHUB_ENV is a special environment variable that is automatically
         # created by GitHub for each workflow run and can be used to set environment
         # variables for the current job. It is recommended to use this variable instead
