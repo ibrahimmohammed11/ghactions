@@ -1,0 +1,14 @@
+name: commands_3
+on:
+  workflow_dispatch:
+jobs:
+  commands_3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check if a file exists
+        run: |
+          if [[ -f "config.yml" ]]; then
+            echo "::debug:: config.yml exists."
+          else
+            echo "::error:: config.yml does not exist."
+          fi
