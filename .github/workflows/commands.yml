@@ -1,0 +1,14 @@
+name: commands_1
+on:
+  workflow_dispatch:
+jobs:
+  commands_1:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          deprecated=true
+          if [[ deprecated ]]; then
+            echo "::warning:: deprecated function found."
+          else
+            echo "This command is not deprecated."
+          fi
