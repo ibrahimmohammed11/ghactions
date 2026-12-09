@@ -1,0 +1,12 @@
+name: commands_3
+on:
+  workflow_dispatch:
+jobs:
+  commands_3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: set API KEY
+        run: echo "API_KEY=${{ secrets.API_KEY }}" >> $GITHUB_ENV
+      - run: |
+          echo "::add-mask::$API_KEY"
+          echo "API_KEY is $API_KEY"
